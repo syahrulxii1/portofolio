@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesona Cimincul</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      background-color: rgb(230, 242, 248);
+    }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    .gallery-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    
+    .nav-link {
+      transition: color 0.2s;
+    }
+    
+    .nav-link:hover {
+      color: #3b82f6;
+    }
+    
+    .section {
+      scroll-margin-top: 80px;
+    }
+
+    .map-container {
+      width: 100%;
+      height: 450px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .view-360-container {
+      width: 100%;
+      height: 500px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .blog-article {
+      line-height: 1.8;
+    }
+
+    .blog-article h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 32px;
+      margin-bottom: 16px;
+    }
+
+    .blog-article p {
+      margin-bottom: 16px;
+    }
+
+    .blog-article ul {
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+
+    .blog-article li {
+      margin-bottom: 8px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="app" style="min-height: 100%; display: flex; flex-direction: column;"><!-- Navigation -->
+   <nav id="navbar" style="position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: rgb(181, 206, 234);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 16px;"><img id="nav-logo" src="logo.jpg" alt="Logo Pesona Cimincul" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,0.15);" onerror="this.src=''; this.alt='Logo tidak tersedia'; this.style.display='none'; this.outerHTML='<div style=\'width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 2px 6px rgba(0,0,0,0.15)\'>🏖️</div>';">
+     <div>
+      <h1 id="nav-title" style="font-size: 24px; font-weight: bold; margin: 0;">Pesona Cimincul</h1>
+      <p id="nav-tagline" style="font-size: 14px; margin: 0; opacity: 0.8;">Lebih Dari Sekedar Keindahan</p>
+     </div>
+     <div style="display: flex; gap: 24px;"><a href="#home" class="nav-link" style="text-decoration: none; font-weight: 500;">Beranda</a> <a href="#tentang" class="nav-link" style="text-decoration: none; font-weight: 500;">Tentang</a> <a href="#galeri" class="nav-link" style="text-decoration: none; font-weight: 500;">Galeri</a> <a href="#view360" class="nav-link" style="text-decoration: none; font-weight: 500;">View 360°</a> <a href="#peta" class="nav-link" style="text-decoration: none; font-weight: 500;">Peta</a> <a href="#blog" class="nav-link" style="text-decoration: none; font-weight: 500;">Blog</a> <a href="#kontak" class="nav-link" style="text-decoration: none; font-weight: 500;">Kontak</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="section" style="padding: 80px 24px; text-align: center;">
+    <div style="max-width: 800px; margin: 0 auto;">
+     <h2 id="hero-title" style="font-size: 48px; font-weight: bold; margin-bottom: 16px;">Selamat Datang di Pesona Cimincul</h2>
+     <p id="hero-subtitle" style="font-size: 20px; margin-bottom: 32px; opacity: 0.9;">Nikmati keindahan alam yang memukau dan pengalaman tak terlupakan (Gunakan Internet untuk Pengalaman yang lebih memuaskan)</p><a href="#peta" style="display: inline-block; padding: 16px 32px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.2s; background-color: #3b82f6; color: #f0f9ff;">Lihat Lokasi</a>
+    </div>
+   </section><!-- Tentang Section -->
+   <section id="tentang" class="section" style="padding: 80px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+     <h2 id="about-title" style="font-size: 36px; font-weight: bold; margin-bottom: 24px; text-align: center;">Tentang Destinasi Kami</h2>
+     <p id="about-description" style="font-size: 18px; line-height: 1.8; max-width: 800px; margin: 0 auto; text-align: center;">Cimincul adalah objek wisata alam di Subang, Jawa Barat, yang populer karena kolam renang alami dari mata air pegunungan yang jernih dan segar. Selain itu, tempat ini menawarkan pemandangan sawah dan perbukitan yang indah, spot foto instagramable di bawah air, serta beberapa fasilitas seperti toilet dan warung wisata. Selain berenang, pengunjung juga bisa melakukan kegiatan lain seperti camping dan trekking ke Curug Masigit. </p>
+    </div>
+   </section><!-- Galeri Section -->
+ <section id="galeri" class="section" style="padding: 80px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+     <h2 style="font-size: 36px; font-weight: bold; margin-bottom: 40px; text-align: center;">Galeri Foto</h2>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+      <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"><img class="gallery-image" src="1.jpg" alt="Pantai dengan sunset indah" onerror="this.src=''; this.alt='Gambar tidak tersedia'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'height:250px;background:linear-gradient(135deg,#60a5fa,#34d399);display:flex;align-items:center;justify-content:center;color:white;font-size:18px\'>🏖️ Foto Pantai 1</div>';">
+      </div>
+      <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"><img class="gallery-image" src="2.jpg" alt="Pemandangan laut yang jernih" onerror="this.src=''; this.alt='Gambar tidak tersedia'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'height:250px;background:linear-gradient(135deg,#38bdf8,#fbbf24);display:flex;align-items:center;justify-content:center;color:white;font-size:18px\'>🌊 Foto Pantai 2</div>';">
+      </div>
+      <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"><img class="gallery-image" src="3.jpeg" alt="Pantai dengan pasir putih" onerror="this.src=''; this.alt='Gambar tidak tersedia'; this.style.display='none'; this.parentElement.innerHTML='<div style=\'height:250px;background:linear-gradient(135deg,#7dd3fc,#a78bfa);display:flex;align-items:center;justify-content:center;color:white;font-size:18px\'>☀️ Foto Pantai 3</div>';">
+      </div>
+     </div>
+    </div>
+   </section><!-- View 360 Section -->
+   <section id="view360" class="section" style="padding: 80px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+     <h2 style="font-size: 36px; font-weight: bold; margin-bottom: 16px; text-align: center;">Panorama 360°</h2>
+     <p style="text-align: center; margin-bottom: 40px; opacity: 0.8;">Jelajahi pemandangan pantai dengan Google Street View</p>
+     <div class="view-360-container"><iframe src="https://www.google.com/maps/embed?pb=!4v1763524340378!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJQ2kzOFREYWc.!2m2!1d-6.719648838640937!2d107.7275619370569!3f125.82359690888549!4f-37.10933723811301!5f0.7820865974627469" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+     <p style="text-align: center; margin-top: 24px; font-size: 14px; opacity: 0.7;">💡 <strong>Tips:</strong> Klik dan geser untuk melihat 360°, gunakan scroll untuk zoom, klik panah untuk berpindah lokasi</p>
+    </div>
+   </section><!-- Peta Section -->
+   <section id="peta" class="section" style="padding: 80px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+     <h2 id="map-title" style="font-size: 36px; font-weight: bold; margin-bottom: 16px; text-align: center;">Lokasi Kami</h2>
+     <p id="map-address" style="text-align: center; font-size: 18px; margin-bottom: 40px; opacity: 0.8;">Cimincul, Pasanggrahan, Kec. Kasomalang, Kabupaten Subang, Jawa Barat 41283</p>
+     <div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7924.81898294182!2d107.71840989589693!3d-6.71978295834604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6926afffffffff%3A0xcafd548b363c302e!2sWisata%20Mata%20Air%20Cimincul!5e0!3m2!1sid!2sid!4v1763526037864!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+     <p style="text-align: center; margin-top: 24px; font-size: 14px; opacity: 0.7;">📍 <strong>Tip:</strong> Klik dan geser untuk menjelajahi peta, gunakan zoom untuk melihat detail lokasi | <a href="https://maps.app.goo.gl/Nu6DGLmQQRp2WmEf7" target="_blank" rel="noopener noreferrer" style="color: #3b82f6; text-decoration: underline;">Buka di Google Maps</a></p>
+    </div>
+   </section><!-- Blog Section -->
+   <section id="blog" class="section" style="padding: 80px 24px;">
+    <div style="max-width: 900px; margin: 0 auto;">
+     <h2 style="font-size: 36px; font-weight: bold; margin-bottom: 40px; text-align: center;">Blog &amp; Artikel</h2><!-- Blog Article 1 -->
+     <article style="background: white; padding: 48px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 40px;">
+      <div style="display: flex; gap: 16px; margin-bottom: 24px; font-size: 14px; opacity: 0.7;"><span>👤 Admin Pesona Cimincul</span> <span>📅 19 November 2025</span>
+      </div>
+      <h3 style="font-size: 32px; font-weight: 700; margin-bottom: 24px;">Mata Air Cimincul Subang: Keindahan Tersembunyi Subang yang Layak Dikunjungi</h3>
+      <div class="blog-article">
+        <img src="1.jpg" alt="pesona cimincul">
+       <p>Jika Anda pergi ke Jawa Barat, jangan lewatkan keindahan pemandangan alamnya yang sangat menakjubkan. Salah satunya adalah Mata Air Cimincul, sebuah destinasi wisata alam yang sangat populer di kawasan Subang. Apa yang membuat tempat ini menarik perhatian banyak wisatawan? Ulasan lengkapnya bisa Anda temukan di sini!</p>
+       <h3>Daya Tarik</h3>
+       <p>Sesuai dengan namanya, Mata Air Cimincul merupakan objek wisata alam yang menawarkan ragam aktivitas air menyenangkan untuk segala usia. Daya tarik utama tempat ini adalah kolam renang alami karena sumbernya langsung dari mata air pegunungan. Kebersihan dan kesegarannya pun terjamin untuk semua pengunjung.
+
+Kolam renang di Mata Air Cimincul dibagi menjadi dua, yaitu area untuk anak-anak dan arrea untuk dewasa. Sambil menyegarkan diri di dalam air, Anda bisa menikmati pemandangan alam di sekitar yang meliputi rerumputan hijau, perbukitan yang menjulang tinggi, dan area persawahan nan subur. Tidak hanya itu, Anda akan bisa menghirup udara yang bersih dan sejuk khas area pegunungan.
+
+</p>
+       <h3>Tiket masuk & Jam Buka</h3>
+       <p>Untuk bisa menikmati indahnya panorama alam yang ditawarkan oleh Mata Air Cimincul, Anda wajib membayar tiket masuk. Tenang saja, harganya cukup terjangkau kok! Untuk orang dewasa harga tiketnya sebesar Rp 15 ribu, sementara untuk anak-anak sebesar Rp 10 ribu saja. Mata Air Cimincul buka mulai jam 7 pagi hingga jam 5 sore. Waktu terbaik untuk mengunjungi tempat ini adalah di pagi hari sebelum matahari terlalu panas. Anda juga bisa datang di sore hari untuk menyaksikan pemandangan senja yang estetik.</p>
+       <h3>Fasilitas yang Tersedia</h3>
+       <p>Kami menyediakan berbagai fasilitas untuk kenyamanan Anda:</p>
+       <ul>
+        <li>Tempat parkir luas dan aman</li>
+        <li>Toilet dan kamar mandi bersih</li>
+        <li>Mushola untuk beribadah</li>
+        <li>Warung makanan dan minuman</li>
+        <li>Penyewaan alat camping (tenda, kursi, kompor)</li>
+        <li>Area bermain anak-anak</li>
+       </ul>
+       <p style="margin-top: 32px; padding: 20px; background: #f0f9ff; border-left: 4px solid #3b82f6; border-radius: 8px;"><strong>💡 Pro Tip:</strong> Pastikan Anda membawa baju ganti atau baju renang yang nyaman ya!</p>
+      </div>
+    </div>
+   </section><!-- Kontak Section -->
+   <section id="kontak" class="section" style="padding: 80px 24px;">
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+     <h2 style="font-size: 36px; font-weight: bold; margin-bottom: 40px;">Hubungi Kami</h2>
+     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; margin-bottom: 40px;">
+      <div style="padding: 24px; border-radius: 12px;">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        📍
+       </div>
+       <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">Alamat</h3>
+       <p id="contact-address" style="font-size: 16px; opacity: 0.9;">Cimincul, Pasanggrahan, Kec. Kasomalang, Kabupaten Subang, Jawa Barat 41283</p>
+      </div>
+      <div style="padding: 24px; border-radius: 12px;">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        📞
+       </div>
+       <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">Telepon</h3>
+       <p id="contact-phone" style="font-size: 16px; opacity: 0.9;">+62 821-4066-9849</p>
+      </div>
+      <div style="padding: 24px; border-radius: 12px;">
+       <div style="font-size: 48px; margin-bottom: 16px;">
+        ✉️
+       </div>
+       <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 8px;">Email</h3>
+       <p id="contact-email" style="font-size: 16px; opacity: 0.9;">exploresubang@gmail.com</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer style="padding: 32px 24px; text-align: center; margin-top: auto;">
+    <p style="font-size: 14px; opacity: 0.8;">© 2025 Pesona Cimincul. Semua hak cipta dilindungi.</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: '#f0f9ff',
+      surface_color: '#ffffff',
+      text_color: '#1e293b',
+      primary_action_color: '#3b82f6',
+      secondary_action_color: '#64748b',
+      font_family: 'system-ui',
+      font_size: 16,
+      site_title: 'Pantai Indah Bali',
+      site_tagline: 'Surga tersembunyi di pulau dewata',
+      hero_title: 'Selamat Datang di Pantai Indah Bali',
+      hero_subtitle: 'Nikmati keindahan alam yang memukau dan pengalaman tak terlupakan',
+      about_title: 'Tentang Destinasi Kami',
+      about_description: 'Pantai Indah Bali menawarkan pemandangan sunset yang spektakuler, pasir putih yang lembut, dan air laut yang jernih. Tempat yang sempurna untuk liburan keluarga, bulan madu, atau sekadar melepas penat dari kesibukan sehari-hari.',
+      map_title: 'Lokasi Kami',
+      map_address: 'Jl. Pantai Indah No. 123, Kuta, Bali 80361',
+      contact_address: 'Jl. Pantai Indah No. 123, Kuta, Bali 80361',
+      contact_phone: '+62 361 123 4567',
+      contact_email: 'info@pantaiindah.com'
+    };
+
+    async function initApp() {
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            const bgColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+            const fontFamily = config.font_family || defaultConfig.font_family;
+            const fontSize = config.font_size || defaultConfig.font_size;
+
+            document.body.style.backgroundColor = bgColor;
+            document.body.style.color = textColor;
+            document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+            document.body.style.fontSize = `${fontSize}px`;
+
+            document.getElementById('navbar').style.backgroundColor = surfaceColor;
+            document.getElementById('navbar').style.color = textColor;
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+              link.style.color = textColor;
+            });
+
+            document.getElementById('nav-title').textContent = config.site_title || defaultConfig.site_title;
+            document.getElementById('nav-title').style.fontSize = `${fontSize * 1.5}px`;
+            document.getElementById('nav-tagline').textContent = config.site_tagline || defaultConfig.site_tagline;
+            document.getElementById('nav-tagline').style.fontSize = `${fontSize * 0.875}px`;
+
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-title').style.fontSize = `${fontSize * 3}px`;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('hero-subtitle').style.fontSize = `${fontSize * 1.25}px`;
+
+            const heroButton = document.querySelector('#home a');
+            heroButton.style.backgroundColor = primaryColor;
+            heroButton.style.color = surfaceColor;
+
+            document.getElementById('about-title').textContent = config.about_title || defaultConfig.about_title;
+            document.getElementById('about-title').style.fontSize = `${fontSize * 2.25}px`;
+            document.getElementById('about-description').textContent = config.about_description || defaultConfig.about_description;
+            document.getElementById('about-description').style.fontSize = `${fontSize * 1.125}px`;
+
+            document.getElementById('map-title').textContent = config.map_title || defaultConfig.map_title;
+            document.getElementById('map-title').style.fontSize = `${fontSize * 2.25}px`;
+            document.getElementById('map-address').textContent = config.map_address || defaultConfig.map_address;
+            document.getElementById('map-address').style.fontSize = `${fontSize * 1.125}px`;
+
+            document.getElementById('contact-address').textContent = config.contact_address || defaultConfig.contact_address;
+            document.getElementById('contact-phone').textContent = config.contact_phone || defaultConfig.contact_phone;
+            document.getElementById('contact-email').textContent = config.contact_email || defaultConfig.contact_email;
+
+            const articles = document.querySelectorAll('article');
+            articles.forEach(article => {
+              article.style.backgroundColor = surfaceColor;
+            });
+
+            const footer = document.querySelector('footer');
+            footer.style.backgroundColor = surfaceColor;
+            footer.style.color = textColor;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                set: (value) => {
+                  config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                }
+              },
+              {
+                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                set: (value) => {
+                  config.secondary_action_color = value;
+                  window.elementSdk.setConfig({ secondary_action_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['site_title', config.site_title || defaultConfig.site_title],
+            ['site_tagline', config.site_tagline || defaultConfig.site_tagline],
+            ['hero_title', config.hero_title || defaultConfig.hero_title],
+            ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+            ['about_title', config.about_title || defaultConfig.about_title],
+            ['about_description', config.about_description || defaultConfig.about_description],
+            ['map_title', config.map_title || defaultConfig.map_title],
+            ['map_address', config.map_address || defaultConfig.map_address],
+            ['contact_address', config.contact_address || defaultConfig.contact_address],
+            ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+            ['contact_email', config.contact_email || defaultConfig.contact_email]
+          ])
+        });
+      }
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a0cbd6565f1ea7f',t:'MTc2MzUyNDE4OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
